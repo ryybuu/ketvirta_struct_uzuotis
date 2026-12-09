@@ -14,6 +14,7 @@ struct menuItemType {
 void stars();
 void main_menu();
 bool getData (vector<menuItemType>& menu, string& food_column_name, string& price_column_name);
+void showMenu (vector<menuItemType> menuList, string food_column_name, string price_column_name);
 
 
 int main() {
@@ -26,17 +27,20 @@ int main() {
         return 0;
     }
 
-    main_menu();
-
     do {
+        main_menu();
         cin >> ivestis;
 
         if (ivestis < 1 || ivestis > 3) {
             cout << "Įveskite pasirinkimą nuo 1 iki 3. Arba įveskite 4, jeigu norite išjungti programą" << endl;
         }
+
+        switch (ivestis) {
+            case 1:
+                showMenu(menuList, food_column_name, price_column_name);
+            break;
+        }
     } while (ivestis != 4);
-
-
 
     return 0;
 }
@@ -83,4 +87,13 @@ bool getData (vector<menuItemType>& menu, string& food_column_name, string& pric
 
     Meniu.close();
     return true;
+}
+
+void showMenu (vector<menuItemType> menuList, string food_column_name, string price_column_name) {
+    cout << format("{:<45} | {:>10}", food_column_name, price_column_name) << endl;
+    cout << string(60, '-') << endl;
+
+    for (int i = 0; i < menuList.size(); i++) {
+        cout << format("{0:<4} {1:<45}{2:>9.2f}", to_string(i+1) + ".", menuList[i].menuItem, menuList[i].menuPrice) << endl;
+    }
 }
