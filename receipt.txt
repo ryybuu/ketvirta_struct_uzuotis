@@ -1,0 +1,12 @@
+------------------------------------------------------------
+Sveiki atvykę į restoraną Waffle house
+------------------------------------------------------------
+1    Kiaušinienė                                    1.60 EUR
+2    Avižų košė su uogomis                          3.70 EUR
+5    Keksiukas su vyšnia                            5.50 EUR
+10   Prancūziškas skrebutis                        21.50 EUR
+4    Šviežiai spaustos sultys                       7.80 EUR
+------------------------------------------------------------
+Tarpinė suma:                                      40.10 EUR
+Mokesčiai (21%):                                    8.42 EUR
+Galutinė suma:                                     48.52 EUR

@@ -78,7 +78,7 @@ int main() {
                     break;
                 }
 
-                ofstream fileOutput("receipt.txt");
+                ofstream fileOutput("../receipt.txt");
 
                 if (!fileOutput.is_open()) {
                     cout << "Nepavyko sukurti receipt.txt" << endl;
