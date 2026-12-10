@@ -27,7 +27,7 @@ void showMenu(vector<menuItemType> menuList, string food_column_name, string pri
 
 void orderCartCalculation(vector<menuItemType> menuList, vector<orderCart> &orderCartList);
 
-void printCheck();
+void printCheck(ostream &output, const vector<orderCart> &orderCartList);
 
 
 int main() {
@@ -72,9 +72,25 @@ int main() {
                 }
                 orderCartCalculation(menuList, orderCartList);
                 break;
-            case 3:
-                printCheck();
+            case 3: {
+                if (orderCartList.empty()) {
+                    cout << "Užsakymas dar neįvestas, pirmiausiai pasirinkite patiekalus" << endl;
+                    break;
+                }
+
+                ofstream fileOutput("receipt.txt");
+
+                if (!fileOutput.is_open()) {
+                    cout << "Nepavyko sukurti receipt.txt" << endl;
+                    break;
+                }
+
+                printCheck(cout, orderCartList);
+                printCheck(fileOutput, orderCartList);
+
+                fileOutput.close();
                 break;
+            }
             case 4:
                 cout << "Programa išjungiama.." << endl;
                 break;
@@ -178,5 +194,28 @@ void orderCartCalculation(vector<menuItemType> menuList, vector<orderCart> &orde
     }
 }
 
-void printCheck() {
+void printCheck(ostream &output, const vector<orderCart> &orderCartList) {
+    double tarpineSuma = 0;
+
+    output << string(60, '-') << endl;
+    output << "Sveiki atvykę į restoraną Waffle house" << endl;
+    output << string(60, '-') << endl;
+    for (int i = 0; i < orderCartList.size(); i++) {
+        double eilutesSuma = orderCartList[i].itemPrice * (orderCartList[i].itemQuantity);
+
+        tarpineSuma += eilutesSuma;
+
+        output << format("{0:<4} {1:<40} {2:>10.2f} EUR",
+                       orderCartList[i].itemQuantity,
+                       orderCartList[i].itemName,
+                       eilutesSuma) << endl;
+    }
+
+    double pvmSuma = tarpineSuma * 0.21;
+    double moketinaSuma = tarpineSuma + pvmSuma;
+
+    output << string(60, '-') << endl;
+    output << format("{:<45} {:>10.2f} EUR", "Tarpinė suma:", tarpineSuma) << endl;
+    output << format("{:<45} {:>10.2f} EUR", "Mokesčiai (21%):", pvmSuma) << endl;
+    output << format("{:<45} {:>10.2f} EUR", "Galutinė suma:", moketinaSuma) << endl;
 }
